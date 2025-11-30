@@ -1,0 +1,36 @@
+[
+  {
+    "id": "game-001",
+    "title": "エルデンリング",
+    "description": "広大なオープンワールドを舞台にした死にゲーアクションRPG。フロム・ソフトウェアとジョージ・R・R・マーティンのコラボレーション作品。",
+    "genre": ["アクション", "RPG"],
+    "platform": ["PlayStation 5", "PlayStation 4", "Xbox Series X|S", "PC"],
+    "releaseDate": "2022-02-25",
+    "developer": "フロム・ソフトウェア",
+    "publisher": "フロム・ソフトウェア / バンダイナムコエンターテインメント",
+    "coverImage": "/images/games/elden-ring-cover.jpg",
+    "screenshots": [
+      "/images/games/elden-ring-screenshot1.jpg",
+      "/images/games/elden-ring-screenshot2.jpg"
+    ],
+    "rating": 9.5,
+    "officialSite": "https://www.eldenring.jp/"
+  },
+  {
+    "id": "game-002",
+    "title": "ゼルダの伝説 ティアーズ オブ ザ キングダム",
+    "description": "ブレス オブ ザ ワイルドの続編。空と地上、地下を自由に冒険できる壮大なオープンワールド。",
+    "genre": ["アクション", "アドベンチャー"],
+    "platform": ["Nintendo Switch"],
+    "releaseDate": "2023-05-12",
+    "developer": "任天堂",
+    "publisher": "任天堂",
+    "coverImage": "/images/games/totk-cover.jpg",
+    "screenshots": [
+      "/images/games/totk-screenshot1.jpg",
+      "/images/games/totk-screenshot2.jpg"
+    ],
+    "rating": 9.8,
+    "officialSite": "https://www.nintendo.co.jp/zelda/tears-of-the-kingdom/"
+  }
+]

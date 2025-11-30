@@ -1,0 +1,92 @@
+export const getTimeSinceRelease = (releaseDate: string): string => {
+  const release = new Date(releaseDate);
+  const now = new Date();
+  const diffMs = now.getTime() - release.getTime();
+  
+  // 未来の日付の場合
+  if (diffMs < 0) {
+    const absDiffMs = Math.abs(diffMs);
+    const days = Math.floor(absDiffMs / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((absDiffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    
+    if (days > 0) {
+      return `発売まであと ${days}日 ${hours}時間`;
+    }
+    return `発売まであと ${hours}時間`;
+  }
+  
+  // 経過時間を計算
+  const seconds = Math.floor(diffMs / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+  const months = Math.floor(days / 30);
+  const years = Math.floor(days / 365);
+  
+  if (years > 0) {
+    const remainingMonths = Math.floor((days % 365) / 30);
+    return `${years}年${remainingMonths}ヶ月前に発売`;
+  }
+  
+  if (months > 0) {
+    const remainingDays = days % 30;
+    return `${months}ヶ月${remainingDays}日前に発売`;
+  }
+  
+  if (days > 0) {
+    const remainingHours = hours % 24;
+    return `${days}日${remainingHours}時間前に発売`;
+  }
+  
+  if (hours > 0) {
+    const remainingMinutes = minutes % 60;
+    return `${hours}時間${remainingMinutes}分前に発売`;
+  }
+  
+  if (minutes > 0) {
+    return `${minutes}分前に発売`;
+  }
+  
+  return `${seconds}秒前に発売`;
+};
+
+// より詳細な情報を返す関数
+export const getDetailedTimeSinceRelease = (releaseDate: string): {
+  years: number;
+  months: number;
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  totalHours: number;
+  isFuture: boolean;
+} => {
+  const release = new Date(releaseDate);
+  const now = new Date();
+  const diffMs = now.getTime() - release.getTime();
+  const isFuture = diffMs < 0;
+  const absDiffMs = Math.abs(diffMs);
+  
+  const totalSeconds = Math.floor(absDiffMs / 1000);
+  const totalMinutes = Math.floor(totalSeconds / 60);
+  const totalHours = Math.floor(totalMinutes / 60);
+  const totalDays = Math.floor(totalHours / 24);
+  
+  const years = Math.floor(totalDays / 365);
+  const months = Math.floor((totalDays % 365) / 30);
+  const days = (totalDays % 365) % 30;
+  const hours = totalHours % 24;
+  const minutes = totalMinutes % 60;
+  const seconds = totalSeconds % 60;
+  
+  return {
+    years,
+    months,
+    days,
+    hours,
+    minutes,
+    seconds,
+    totalHours,
+    isFuture,
+  };
+};
