@@ -8,8 +8,17 @@ export const useGames = () => {
   const [selectedGenre, setSelectedGenre] = useState<string>('all');
   const [selectedPlatform, setSelectedPlatform] = useState<string>('all');
   const [selectedReleaseDateFilter, setSelectedReleaseDateFilter] = useState<string>('all');
+  const [selectedPublisher, setSelectedPublisher] = useState<string>('all');
 
   const games: Game[] = gamesData as Game[];
+
+  // ユニークな発売元リストを取得
+  const publishers = useMemo(() => {
+    const uniquePublishers = Array.from(
+      new Set(games.map((game) => game.publisher))
+    ).sort();
+    return ['all', ...uniquePublishers];
+  }, [games]);
 
   const filteredGames = useMemo(() => {
     return games.filter((game) => {
@@ -24,14 +33,17 @@ export const useGames = () => {
         game.releaseDate,
         selectedReleaseDateFilter
       );
+      const matchesPublisher =
+        selectedPublisher === 'all' || game.publisher === selectedPublisher;
 
-      return matchesSearch && matchesGenre && matchesPlatform && matchesReleaseDate;
+      return matchesSearch && matchesGenre && matchesPlatform && matchesReleaseDate && matchesPublisher;
     });
-  }, [games, searchQuery, selectedGenre, selectedPlatform, selectedReleaseDateFilter]);
+  }, [games, searchQuery, selectedGenre, selectedPlatform, selectedReleaseDateFilter, selectedPublisher]);
 
   return {
     games,
     filteredGames,
+    publishers,
     searchQuery,
     setSearchQuery,
     selectedGenre,
@@ -40,5 +52,7 @@ export const useGames = () => {
     setSelectedPlatform,
     selectedReleaseDateFilter,
     setSelectedReleaseDateFilter,
+    selectedPublisher,
+    setSelectedPublisher,
   };
 };

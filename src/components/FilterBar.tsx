@@ -4,9 +4,12 @@ interface FilterBarProps {
   selectedGenre: string;
   selectedPlatform: string;
   selectedReleaseDateFilter: string;
+  selectedPublisher: string;
+  publishers: string[];
   onGenreChange: (genre: string) => void;
   onPlatformChange: (platform: string) => void;
   onReleaseDateFilterChange: (filter: string) => void;
+  onPublisherChange: (publisher: string) => void;
 }
 
 const genres = [
@@ -40,9 +43,12 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   selectedGenre,
   selectedPlatform,
   selectedReleaseDateFilter,
+  selectedPublisher,
+  publishers,
   onGenreChange,
   onPlatformChange,
   onReleaseDateFilterChange,
+  onPublisherChange,
 }) => {
   return (
     <div className="flex flex-wrap gap-4 mb-6">
@@ -94,6 +100,23 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {releaseDateFilters.map((filter) => (
             <option key={filter.value} value={filter.value}>
               {filter.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label className="block text-sm font-medium text-gray-700 mb-2">
+          発売元
+        </label>
+        <select
+          value={selectedPublisher}
+          onChange={(e) => onPublisherChange(e.target.value)}
+          className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          {publishers.map((publisher) => (
+            <option key={publisher} value={publisher}>
+              {publisher === 'all' ? 'すべて' : publisher}
             </option>
           ))}
         </select>

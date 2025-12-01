@@ -7,6 +7,7 @@ import { GameList } from '../components/GameList';
 export const Home: React.FC = () => {
   const {
     filteredGames,
+    publishers,
     searchQuery,
     setSearchQuery,
     selectedGenre,
@@ -15,6 +16,8 @@ export const Home: React.FC = () => {
     setSelectedPlatform,
     selectedReleaseDateFilter,
     setSelectedReleaseDateFilter,
+    selectedPublisher,
+    setSelectedPublisher,
   } = useGames();
 
   return (
@@ -32,9 +35,12 @@ export const Home: React.FC = () => {
           selectedGenre={selectedGenre}
           selectedPlatform={selectedPlatform}
           selectedReleaseDateFilter={selectedReleaseDateFilter}
+          selectedPublisher={selectedPublisher}
+          publishers={publishers}
           onGenreChange={setSelectedGenre}
           onPlatformChange={setSelectedPlatform}
           onReleaseDateFilterChange={setSelectedReleaseDateFilter}
+          onPublisherChange={setSelectedPublisher}
         />
 
         <div className="mb-4">
