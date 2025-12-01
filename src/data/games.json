@@ -32,5 +32,22 @@
     ],
     "rating": 9.8,
     "officialSite": "https://www.nintendo.co.jp/zelda/tears-of-the-kingdom/"
+  },
+  {
+    "id": "game-003",
+    "title": "Pokemon LEGENDS Z-A",
+    "description": "オープンワールドで過去のポケモン世界を探検する新作RPG。",
+    "genre": ["アクション", "RPG"],
+    "platform": ["Nintendo Switch"],
+    "releaseDate": "2025-10-16",
+    "developer": "任天堂",
+    "publisher": "任天堂",
+    "coverImage": "/images/games/pokemon-za-cover.jpg",
+    "screenshots": [
+      "/images/games/pokemon-za-screenshot1.jpg",
+      "/images/games/pokemon-za-screenshot2.jpg"
+    ],
+    "rating": 8.5,
+    "officialSite": "https://www.pokemon.co.jp/ex/legends_z-a/ja/"
   }
 ]
