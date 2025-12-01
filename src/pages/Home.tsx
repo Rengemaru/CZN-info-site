@@ -13,6 +13,8 @@ export const Home: React.FC = () => {
     setSelectedGenre,
     selectedPlatform,
     setSelectedPlatform,
+    selectedReleaseDateFilter,
+    setSelectedReleaseDateFilter,
   } = useGames();
 
   return (
@@ -29,8 +31,10 @@ export const Home: React.FC = () => {
         <FilterBar
           selectedGenre={selectedGenre}
           selectedPlatform={selectedPlatform}
+          selectedReleaseDateFilter={selectedReleaseDateFilter}
           onGenreChange={setSelectedGenre}
           onPlatformChange={setSelectedPlatform}
+          onReleaseDateFilterChange={setSelectedReleaseDateFilter}
         />
 
         <div className="mb-4">

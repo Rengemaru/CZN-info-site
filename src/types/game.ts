@@ -30,3 +30,10 @@ export type Platform =
   | 'Xbox Series X|S'
   | 'PC'
   | 'モバイル';
+
+export type ReleaseDateFilter = 
+  | 'all'
+  | '1day'
+  | '1month'
+  | '1year'
+  | '10years';

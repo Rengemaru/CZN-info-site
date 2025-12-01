@@ -90,3 +90,38 @@ export const getDetailedTimeSinceRelease = (releaseDate: string): {
     isFuture,
   };
 };
+
+/**
+ * 指定された期間内に発売されたかチェック
+ */
+export const isReleasedWithinPeriod = (
+  releaseDate: string,
+  filter: string
+): boolean => {
+  if (filter === 'all') return true;
+
+  const release = new Date(releaseDate);
+  const now = new Date();
+  const diffMs = now.getTime() - release.getTime();
+
+  // 未来の日付は除外
+  if (diffMs < 0) return false;
+
+  const oneDayMs = 24 * 60 * 60 * 1000;
+  const oneMonthMs = 30 * oneDayMs;
+  const oneYearMs = 365 * oneDayMs;
+  const tenYearsMs = 10 * oneYearMs;
+
+  switch (filter) {
+    case '1day':
+      return diffMs <= oneDayMs;
+    case '1month':
+      return diffMs <= oneMonthMs;
+    case '1year':
+      return diffMs <= oneYearMs;
+    case '10years':
+      return diffMs <= tenYearsMs;
+    default:
+      return true;
+  }
+};
