@@ -49,5 +49,83 @@
     ],
     "rating": 8.5,
     "officialSite": "https://www.pokemon.co.jp/ex/legends_z-a/ja/"
+  },
+  {
+    "id": "game-upcoming-001",
+    "title": "モンスターハンターワイルズ",
+    "description": "2025年発売予定の最新モンハン。",
+    "genre": ["アクション", "RPG"],
+    "platform": ["PlayStation 5", "Xbox Series X|S", "PC"],
+    "releaseDate": "2025-02-28T00:00:00",
+    "developer": "カプコン",
+    "publisher": "カプコン",
+    "coverImage": "https://placehold.co/400x600/e11d48/ffffff?text=MH+Wilds",
+    "screenshots": ["https://placehold.co/800x450/e11d48/ffffff?text=Screenshot"],
+    "rating": 0
+  },
+  {
+    "id": "game-upcoming-002",
+    "title": "グランド・セフト・オートVI",
+    "description": "2025年発売予定のGTA最新作。",
+    "genre": ["アクション", "アドベンチャー"],
+    "platform": ["PlayStation 5", "Xbox Series X|S"],
+    "releaseDate": "2025-09-15T00:00:00",
+    "developer": "Rockstar Games",
+    "publisher": "Rockstar Games",
+    "coverImage": "https://placehold.co/400x600/7c3aed/ffffff?text=GTA+6",
+    "screenshots": ["https://placehold.co/800x450/7c3aed/ffffff?text=Screenshot"],
+    "rating": 0
+  },
+  {
+    "id": "game-upcoming-003",
+    "title": "ドラゴンクエストXII",
+    "description": "2026年発売予定のDQ最新ナンバリング。",
+    "genre": ["RPG"],
+    "platform": ["PlayStation 5", "Nintendo Switch", "PC"],
+    "releaseDate": "2026-03-20T00:00:00",
+    "developer": "スクウェア・エニックス",
+    "publisher": "スクウェア・エニックス",
+    "coverImage": "https://placehold.co/400x600/0ea5e9/ffffff?text=DQ+XII",
+    "screenshots": ["https://placehold.co/800x450/0ea5e9/ffffff?text=Screenshot"],
+    "rating": 0
+  },
+  {
+    "id": "game-upcoming-004",
+    "title": "メトロイドプライム4",
+    "description": "2025年発売予定のメトロイド新作。",
+    "genre": ["アクション", "アドベンチャー"],
+    "platform": ["Nintendo Switch"],
+    "releaseDate": "2025-06-10T00:00:00",
+    "developer": "任天堂",
+    "publisher": "任天堂",
+    "coverImage": "https://placehold.co/400x600/10b981/ffffff?text=Metroid+4",
+    "screenshots": ["https://placehold.co/800x450/10b981/ffffff?text=Screenshot"],
+    "rating": 0
+  },
+  {
+    "id": "game-upcoming-005",
+    "title": "ホロウナイト: シルクソング",
+    "description": "2025年発売予定の続編。",
+    "genre": ["アクション", "アドベンチャー"],
+    "platform": ["Nintendo Switch", "PC", "PlayStation 5"],
+    "releaseDate": "2025-04-05T00:00:00",
+    "developer": "Team Cherry",
+    "publisher": "Team Cherry",
+    "coverImage": "https://placehold.co/400x600/f59e0b/ffffff?text=Silksong",
+    "screenshots": ["https://placehold.co/800x450/f59e0b/ffffff?text=Screenshot"],
+    "rating": 0
+  },
+  {
+    "id": "game-upcoming-006",
+    "title": "Death Stranding 2",
+    "description": "2025年発売予定の続編。",
+    "genre": ["アクション", "アドベンチャー"],
+    "platform": ["PlayStation 5"],
+    "releaseDate": "2025-11-08T00:00:00",
+    "developer": "小島プロダクション",
+    "publisher": "ソニー・インタラクティブエンタテインメント",
+    "coverImage": "https://placehold.co/400x600/6366f1/ffffff?text=DS2",
+    "screenshots": ["https://placehold.co/800x450/6366f1/ffffff?text=Screenshot"],
+    "rating": 0
   }
 ]

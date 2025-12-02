@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import type { Game } from '../types/game';
-import { isReleasedWithinPeriod } from '../utils/dateUtils';
+import { isReleasedWithinPeriod, getUpcomingGames } from '../utils/dateUtils';
 import gamesData from '../data/games.json';
 
 export const useGames = () => {
@@ -12,12 +12,16 @@ export const useGames = () => {
 
   const games: Game[] = gamesData as Game[];
 
-  // ユニークな発売元リストを取得
   const publishers = useMemo(() => {
     const uniquePublishers = Array.from(
       new Set(games.map((game) => game.publisher))
     ).sort();
     return ['all', ...uniquePublishers];
+  }, [games]);
+
+  // 発売予定のゲーム (上位5件)
+  const upcomingGames = useMemo(() => {
+    return getUpcomingGames(games, 5);
   }, [games]);
 
   const filteredGames = useMemo(() => {
@@ -43,6 +47,7 @@ export const useGames = () => {
   return {
     games,
     filteredGames,
+    upcomingGames,  // 追加
     publishers,
     searchQuery,
     setSearchQuery,

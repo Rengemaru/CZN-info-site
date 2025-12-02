@@ -1,3 +1,5 @@
+import type { Game } from "../types/game";
+
 export const getTimeSinceRelease = (releaseDate: string): string => {
   const release = new Date(releaseDate);
   const now = new Date();
@@ -124,4 +126,23 @@ export const isReleasedWithinPeriod = (
     default:
       return true;
   }
+};
+
+/**
+ * 発売予定(未来)のゲームを発売日が近い順にソートして返す
+ */
+export const getUpcomingGames = (games: Game[], limit: number = 5): Game[] => {
+  const now = new Date().getTime();
+  
+  return games
+    .filter((game) => {
+      const releaseDate = new Date(game.releaseDate).getTime();
+      return releaseDate > now; // 未来の日付のみ
+    })
+    .sort((a, b) => {
+      const dateA = new Date(a.releaseDate).getTime();
+      const dateB = new Date(b.releaseDate).getTime();
+      return dateA - dateB; // 昇順(近い順)
+    })
+    .slice(0, limit); // 上位N件のみ
 };
