@@ -1,4 +1,6 @@
 import React from 'react';
+import filterOptionsData from '../data/filterOptions.json';
+import type { FilterOptions } from '../types/game';
 
 interface FilterBarProps {
   selectedGenre: string;
@@ -12,32 +14,8 @@ interface FilterBarProps {
   onPublisherChange: (publisher: string) => void;
 }
 
-const genres = [
-  'all',
-  'アクション',
-  'RPG',
-  'アドベンチャー',
-  'シミュレーション',
-  'パズル',
-  'スポーツ',
-];
-
-const platforms = [
-  'all',
-  'PlayStation 5',
-  'PlayStation 4',
-  'Nintendo Switch',
-  'Xbox Series X|S',
-  'PC',
-];
-
-const releaseDateFilters = [
-  { value: 'all', label: 'すべて' },
-  { value: '1day', label: '1日以内' },
-  { value: '1month', label: '1ヶ月以内' },
-  { value: '1year', label: '1年以内' },
-  { value: '10years', label: '10年以内' },
-];
+// JSONデータを型付き変数に代入
+const filterOptions: FilterOptions = filterOptionsData as FilterOptions;
 
 export const FilterBar: React.FC<FilterBarProps> = ({
   selectedGenre,
@@ -62,7 +40,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           <option value="all">すべて</option>
-          {genres.slice(1).map((genre) => (
+          {filterOptions.genres.map((genre) => (
             <option key={genre} value={genre}>
               {genre}
             </option>
@@ -80,7 +58,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           <option value="all">すべて</option>
-          {platforms.slice(1).map((platform) => (
+          {filterOptions.platforms.map((platform) => (
             <option key={platform} value={platform}>
               {platform}
             </option>
@@ -97,7 +75,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           onChange={(e) => onReleaseDateFilterChange(e.target.value)}
           className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
-          {releaseDateFilters.map((filter) => (
+          {filterOptions.releaseDateFilters.map((filter) => (
             <option key={filter.value} value={filter.value}>
               {filter.label}
             </option>

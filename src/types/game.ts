@@ -21,13 +21,16 @@ export type Genre =
   | 'パズル'
   | 'スポーツ'
   | 'レース'
-  | 'その他';
+  | '格闘'
+  | 'シューティング'
+  | 'ホラー';
 
 export type Platform = 
   | 'PlayStation 5'
   | 'PlayStation 4'
   | 'Nintendo Switch'
   | 'Xbox Series X|S'
+  | 'Xbox One'
   | 'PC'
   | 'モバイル';
 
@@ -37,3 +40,15 @@ export type ReleaseDateFilter =
   | '1month'
   | '1year'
   | '10years';
+
+// フィルターオプションの型定義
+export interface ReleaseDateFilterOption {
+  value: string;
+  label: string;
+}
+
+export interface FilterOptions {
+  genres: string[];
+  platforms: string[];
+  releaseDateFilters: ReleaseDateFilterOption[];
+}

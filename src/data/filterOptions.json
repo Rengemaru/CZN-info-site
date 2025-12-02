@@ -1,0 +1,45 @@
+{
+  "genres": [
+    "アクション",
+    "RPG",
+    "アドベンチャー",
+    "シミュレーション",
+    "パズル",
+    "スポーツ",
+    "レース",
+    "格闘",
+    "シューティング",
+    "ホラー"
+  ],
+  "platforms": [
+    "PlayStation 5",
+    "PlayStation 4",
+    "Xbox Series X|S",
+    "Xbox One",
+    "Nintendo Switch",
+    "PC",
+    "モバイル"
+  ],
+  "releaseDateFilters": [
+    {
+      "value": "all",
+      "label": "すべて"
+    },
+    {
+      "value": "1day",
+      "label": "1日以内"
+    },
+    {
+      "value": "1month",
+      "label": "1ヶ月以内"
+    },
+    {
+      "value": "1year",
+      "label": "1年以内"
+    },
+    {
+      "value": "10years",
+      "label": "10年以内"
+    }
+  ]
+}
